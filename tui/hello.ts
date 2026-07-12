@@ -1,6 +1,7 @@
 import {select,isCancel} from '@clack/prompts'
 import chalk, {Chalk} from 'chalk'
 import figlet from 'figlet'
+import { runCli } from '../modes/cli'
 
 const BANNER_FONT = 'ANSI Shadow'
 const SHADOW = chalk.hex('#5b4d9e')
@@ -48,7 +49,7 @@ export async function runHello(){
   }
 
   if(mode === 'cli'){
-    console.log(chalk.dim('CLI mode selected'))
+    await runCli();
   }else{
     console.log(chalk.dim('Telegram mode selected'))
   }
